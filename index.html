@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verde Viu | Peisagist & Amenajare Grădini Sibiu</title>
+<meta name="description" content="Servicii de peisagistică și amenajare grădini în Sibiu. Transformăm spațiile exterioare în paradise verzi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Nunito:wght@300;400;500;600&family=Abril+Fatface&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --green:#2d5a1b;--green-mid:#4a8a2a;--green-light:#7ab648;
+  --earth:#8b5e3c;--earth-light:#c49a6c;
+  --bg:#080c08;--bg2:#0e140e;--bg3:#141e14;
+  --white:#f4f0e8;--text:#d4d0c4;--muted:#6a7a5a;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none}
+.cursor{position:fixed;width:20px;height:20px;border:1px solid rgba(122,182,72,0.6);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:all 0.1s}
+.cursor-dot{position:fixed;width:6px;height:6px;background:var(--green-light);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:24px 64px;display:flex;justify-content:space-between;align-items:center;transition:all 0.4s}
+nav.scrolled{background:rgba(8,12,8,0.97);backdrop-filter:blur(12px);padding:16px 64px;border-bottom:1px solid rgba(74,138,42,0.15)}
+.logo{font-family:'Tenor Sans',sans-serif;font-size:1.5rem;letter-spacing:0.08em;color:var(--white);text-decoration:none}
+.logo em{font-style:normal;color:var(--green-light)}
+.n-ul{display:flex;gap:36px;list-style:none}
+.n-ul a{color:var(--text);text-decoration:none;font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;opacity:0.72;transition:all 0.3s}
+.n-ul a:hover{opacity:1;color:var(--green-light)}
+.n-cta{padding:12px 28px;background:var(--green);color:var(--white);text-decoration:none;font-size:0.7rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;border-radius:4px;transition:all 0.3s}
+.n-cta:hover{background:var(--green-mid)}
+
+/* Hero */
+.hero{height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;position:relative}
+.hero-left{background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:0 64px;position:relative;z-index:2}
+.hero-right{position:relative;overflow:hidden}
+.hr-bg{position:absolute;inset:0;background:linear-gradient(160deg,#1a2e0a,#0e1a06,#080c08)}
+.hr-leaves{position:absolute;inset:0;overflow:hidden}
+.leaf{position:absolute;font-size:3rem;opacity:0.06;animation:floatLeaf linear infinite}
+.leaf:nth-child(1){left:10%;top:15%;animation-duration:8s;animation-delay:0s}
+.leaf:nth-child(2){left:35%;top:55%;animation-duration:10s;animation-delay:2s;font-size:5rem}
+.leaf:nth-child(3){left:60%;top:25%;animation-duration:7s;animation-delay:1s;font-size:4rem}
+.leaf:nth-child(4){left:80%;top:65%;animation-duration:9s;animation-delay:3s;font-size:2.5rem}
+.leaf:nth-child(5){left:50%;top:80%;animation-duration:11s;animation-delay:0.5s;font-size:6rem}
+@keyframes floatLeaf{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-20px) rotate(5deg)}75%{transform:translateY(10px) rotate(-5deg)}}
+.hr-text{position:absolute;bottom:40px;right:40px;font-family:'Abril Fatface',serif;font-size:20vw;color:rgba(74,138,42,0.04);line-height:1;user-select:none}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.ey-dot{width:6px;height:6px;background:var(--green-light);border-radius:50%}
+.ey-text{font-size:0.68rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--green-light)}
+.hero-h1{font-family:'Tenor Sans',sans-serif;font-size:clamp(3rem,5.5vw,5rem);line-height:1.1;letter-spacing:0.03em;margin-bottom:28px;color:var(--white)}
+.hero-p{font-size:0.9rem;line-height:2;color:rgba(212,208,196,0.68);max-width:440px;margin-bottom:48px}
+.hero-btns{display:flex;gap:14px}
+.btn-g{padding:18px 40px;background:var(--green);color:var(--white);text-decoration:none;font-size:0.76rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;border-radius:4px;transition:all 0.3s}
+.btn-g:hover{background:var(--green-mid);transform:translateY(-2px)}
+.btn-go{padding:18px 40px;border:1px solid rgba(255,255,255,0.15);color:var(--text);text-decoration:none;font-size:0.76rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;border-radius:4px;transition:all 0.3s}
+.btn-go:hover{border-color:var(--green-light);color:var(--green-light)}
+.hero-nums{display:flex;gap:40px;margin-top:56px;padding-top:40px;border-top:1px solid rgba(74,138,42,0.2)}
+.hn-num{font-family:'Tenor Sans',sans-serif;font-size:2.2rem;color:var(--green-light)}
+.hn-label{font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* Services */
+.services{padding:120px 64px;background:var(--bg2)}
+.sw{max-width:1200px;margin:0 auto}
+.sec-tag{font-size:0.64rem;font-weight:700;letter-spacing:0.36em;text-transform:uppercase;color:var(--green-light);display:block;margin-bottom:14px}
+.sec-h{font-family:'Tenor Sans',sans-serif;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:0.04em;line-height:1.2;color:var(--white);margin-bottom:20px}
+.sep{width:44px;height:2px;background:var(--green);margin:24px 0}
+.s-head{text-align:center;margin-bottom:72px}
+.s-head .sep{margin:20px auto}
+.s-head p{font-size:0.88rem;color:rgba(212,208,196,0.65);max-width:480px;margin:0 auto;line-height:1.9}
+.s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sc{background:var(--bg3);padding:44px 32px;border:1px solid rgba(74,138,42,0.1);border-radius:6px;transition:all 0.4s;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),var(--green-light));transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.sc:hover::before{transform:scaleX(1)}
+.sc:hover{border-color:rgba(74,138,42,0.3);transform:translateY(-4px)}
+.sc-icon{font-size:2.4rem;margin-bottom:20px;display:block}
+.sc-title{font-family:'Tenor Sans',sans-serif;font-size:1.25rem;letter-spacing:0.04em;color:var(--white);margin-bottom:14px}
+.sc-desc{font-size:0.82rem;line-height:1.9;color:rgba(212,208,196,0.62)}
+
+/* Work */
+.work{padding:120px 64px;background:var(--bg)}
+.ww{max-width:1400px;margin:0 auto}
+.w-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.w-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.wi{position:relative;overflow:hidden;aspect-ratio:4/3;cursor:none}
+.wi:nth-child(1){aspect-ratio:auto;grid-row:1/3}
+.wi-bg{width:100%;height:100%;transition:transform 0.7s}
+.wi:nth-child(1) .wi-bg{background:linear-gradient(160deg,#1a2e0a,#0e1a06);min-height:600px}
+.wi:nth-child(2) .wi-bg{background:linear-gradient(160deg,#1a200a,#0e140a)}
+.wi:nth-child(3) .wi-bg{background:linear-gradient(160deg,#0a1e0a,#061006)}
+.wi:nth-child(4) .wi-bg{background:linear-gradient(160deg,#1e2a0a,#141a06)}
+.wi:nth-child(5) .wi-bg{background:linear-gradient(160deg,#0a280a,#061606)}
+.wi:hover .wi-bg{transform:scale(1.07)}
+.wi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,12,8,0.92) 0%,transparent 55%);opacity:0;transition:opacity 0.4s;padding:28px;display:flex;flex-direction:column;justify-content:flex-end}
+.wi:hover .wi-ov{opacity:1}
+.wi-cat{font-size:0.62rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--green-light);margin-bottom:6px}
+.wi-name{font-family:'Tenor Sans',sans-serif;font-size:1.3rem;color:var(--white)}
+
+/* Process */
+.process{padding:120px 64px;background:var(--bg2)}
+.pw{max-width:1100px;margin:0 auto;text-align:center}
+.p-head{margin-bottom:80px}
+.p-head .sep{margin:20px auto}
+.p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.p-grid::before{content:'';position:absolute;top:32px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--green),var(--green),transparent)}
+.ps{padding:0 16px;text-align:center}
+.ps-num{width:64px;height:64px;border-radius:50%;border:1px solid var(--green);background:var(--bg);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-family:'Tenor Sans',sans-serif;font-size:1.2rem;color:var(--green-light);position:relative;z-index:1}
+.ps-title{font-family:'Tenor Sans',sans-serif;font-size:1.05rem;color:var(--white);margin-bottom:10px}
+.ps-desc{font-size:0.78rem;color:rgba(212,208,196,0.65);line-height:1.8}
+
+/* Testimonials */
+.testimonials{padding:120px 64px;background:var(--bg)}
+.tw{max-width:1100px;margin:0 auto;text-align:center}
+.tw .sep{margin:20px auto 64px}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tc{background:var(--bg2);padding:40px 32px;border:1px solid rgba(74,138,42,0.1);border-radius:6px;text-align:left;transition:border-color 0.4s}
+.tc:hover{border-color:rgba(74,138,42,0.3)}
+.tc-q{font-size:0.92rem;line-height:1.95;color:rgba(212,208,196,0.85);margin-bottom:28px;font-style:italic}
+.tc-aut{display:flex;align-items:center;gap:12px}
+.tc-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--green),#1a3a0a);display:flex;align-items:center;justify-content:center;font-family:'Tenor Sans',sans-serif;color:var(--white);font-size:1.1rem;flex-shrink:0}
+.tc-name{font-size:0.82rem;font-weight:600}
+.tc-proj{font-size:0.68rem;color:var(--green-light);margin-top:3px}
+.tc-stars{font-size:0.75rem;color:var(--earth-light);margin-bottom:16px}
+
+/* Contact */
+.contact{padding:120px 64px;background:var(--bg2)}
+.cw{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.c-left .sep{margin:20px 0}
+.c-left p{font-size:0.88rem;line-height:1.9;color:rgba(212,208,196,0.65);margin-bottom:36px}
+.c-items{display:flex;flex-direction:column;gap:18px}
+.ci{display:flex;gap:14px;align-items:flex-start}
+.ci-icon{font-size:1.1rem;flex-shrink:0;opacity:0.7}
+.ci-label{font-size:0.62rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--green-light);margin-bottom:4px}
+.ci-val{font-size:0.88rem}
+.c-form{display:flex;flex-direction:column;gap:14px}
+.cf{display:flex;flex-direction:column;gap:7px}
+.cf label{font-size:0.62rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+.cf input,.cf textarea,.cf select{background:var(--bg3);border:1px solid rgba(74,138,42,0.15);color:var(--text);padding:15px 18px;font-family:'Nunito',sans-serif;font-size:0.84rem;outline:none;transition:border-color 0.3s;-webkit-appearance:none;border-radius:4px}
+.cf input:focus,.cf textarea:focus,.cf select:focus{border-color:var(--green-light)}
+.cf textarea{min-height:120px;resize:vertical}
+.cf-r{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+footer{background:var(--bg);border-top:1px solid rgba(74,138,42,0.12);padding:40px 64px;display:flex;justify-content:space-between;align-items:center}
+.fl{font-family:'Tenor Sans',sans-serif;font-size:1.3rem;letter-spacing:0.06em;color:var(--white);text-decoration:none}
+.fl em{color:var(--green-light);font-style:normal}
+.fc{font-size:0.7rem;color:var(--muted)}
+.f-s{display:flex;gap:18px}
+.f-s a{color:var(--muted);text-decoration:none;font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;transition:color 0.3s}
+.f-s a:hover{color:var(--green-light)}
+
+.reveal{opacity:0;transform:translateY(28px)}
+.reveal-l{opacity:0;transform:translateX(-36px)}
+.reveal-r{opacity:0;transform:translateX(36px)}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+
+<nav id="nav">
+  <a href="#" class="logo">Verde <em>Viu</em></a>
+  <ul class="n-ul">
+    <li><a href="#servicii">Servicii</a></li>
+    <li><a href="#proiecte">Proiecte</a></li>
+    <li><a href="#proces">Proces</a></li>
+    <li><a href="#recenzii">Recenzii</a></li>
+  </ul>
+  <a href="#contact" class="n-cta">Ofertă gratuită</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="ey-dot"></div>
+      <span class="ey-text">Peisagistică & Grădini — Sibiu</span>
+    </div>
+    <h1 class="hero-h1">Grădina<br>visurilor<br>tale, vie</h1>
+    <p class="hero-p">Transformăm spațiile exterioare în grădini de vis — de la terase urbane la parcuri private, cu plante atent alese și design durabil adaptat climei transilvănene.</p>
+    <div class="hero-btns">
+      <a href="#proiecte" class="btn-g">Proiectele noastre</a>
+      <a href="#contact" class="btn-go">Ofertă gratuită</a>
+    </div>
+    <div class="hero-nums">
+      <div><div class="hn-num">200+</div><div class="hn-label">Grădini amenajate</div></div>
+      <div><div class="hn-num">12+</div><div class="hn-label">Ani experiență</div></div>
+      <div><div class="hn-num">98%</div><div class="hn-label">Clienți mulțumiți</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hr-bg"></div>
+    <div class="hr-leaves">
+      <div class="leaf">🌿</div>
+      <div class="leaf">🍃</div>
+      <div class="leaf">🌱</div>
+      <div class="leaf">🍀</div>
+      <div class="leaf">🌳</div>
+    </div>
+    <div class="hr-text">🌿</div>
+  </div>
+</section>
+
+<section class="services" id="servicii">
+  <div class="sw">
+    <div class="s-head reveal">
+      <span class="sec-tag">Ce facem</span>
+      <h2 class="sec-h">Servicii complete<br>de peisagistică</h2>
+      <div class="sep"></div>
+      <p>Oferim servicii complete — de la design concept la execuție și întreținere continuă a spațiilor verzi.</p>
+    </div>
+    <div class="s-grid">
+      <div class="sc reveal"><span class="sc-icon">🎨</span><h3 class="sc-title">Design Peisagistic</h3><p class="sc-desc">Plan de amenajare 2D/3D, selecție plante, scheme de culori și texturi, adaptate stilului arhitectural și climatui local.</p></div>
+      <div class="sc reveal"><span class="sc-icon">🌸</span><h3 class="sc-title">Amenajare & Plantare</h3><p class="sc-desc">Execuție profesională: pregătire sol, plantare, gazoane, borduri, alei. Lucrăm cu furnizori locali de plante sănătoase.</p></div>
+      <div class="sc reveal"><span class="sc-icon">💧</span><h3 class="sc-title">Irigații Automate</h3><p class="sc-desc">Sisteme de irigație programabile pentru fiecare zonă a grădinii. Economisești apa și timp, menținând plantele sănătoase.</p></div>
+      <div class="sc reveal"><span class="sc-icon">🌳</span><h3 class="sc-title">Arboricultură</h3><p class="sc-desc">Îngrijire arbori, tăiere formativă, tratamente fitosanitare. Gestionăm și arbori maturi existenți cu grijă și expertiză.</p></div>
+      <div class="sc reveal"><span class="sc-icon">🏡</span><h3 class="sc-title">Terase & Alei</h3><p class="sc-desc">Pavaje decorative, terase din lemn sau gresie, alei pietruite. Îmbinăm esteticul cu funcționalul pentru exterior.</p></div>
+      <div class="sc reveal"><span class="sc-icon">🔧</span><h3 class="sc-title">Întreținere Sezonieră</h3><p class="sc-desc">Abonamente de întreținere lunară sau sezonieră. Tuns gazon, tăiat gard viu, fertilizare, pregătire pentru iarnă.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="proiecte">
+  <div class="ww">
+    <div class="w-head reveal">
+      <div>
+        <span class="sec-tag">Portofoliu</span>
+        <h2 class="sec-h">Lucrări realizate</h2>
+        <div class="sep"></div>
+      </div>
+      <a href="#contact" style="font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--green-light);text-decoration:none">Solicită ofertă →</a>
+    </div>
+    <div class="w-grid">
+      <div class="wi"><div class="wi-bg"></div><div class="wi-ov"><div class="wi-cat">Grădină rezidențială</div><div class="wi-name">Vila Dumbrava, Sibiu</div></div></div>
+      <div class="wi"><div class="wi-bg"></div><div class="wi-ov"><div class="wi-cat">Grădină de vis</div><div class="wi-name">Casa din livadă, Rășinari</div></div></div>
+      <div class="wi"><div class="wi-bg"></div><div class="wi-ov"><div class="wi-cat">Terasă & Grădiniță</div><div class="wi-name">Penthouse centru Sibiu</div></div></div>
+      <div class="wi"><div class="wi-bg"></div><div class="wi-ov"><div class="wi-cat">Parc privat</div><div class="wi-name">Conac Sălișteea</div></div></div>
+      <div class="wi"><div class="wi-bg"></div><div class="wi-ov"><div class="wi-cat">Grădină comercială</div><div class="wi-name">Hotel Balthazar Sibiu</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="proces">
+  <div class="pw">
+    <div class="p-head reveal">
+      <span class="sec-tag">Metodologia noastră</span>
+      <h2 class="sec-h">Cum lucrăm</h2>
+      <div class="sep"></div>
+      <p style="font-size:0.88rem;color:rgba(212,208,196,0.65);max-width:480px;margin:0 auto;line-height:1.9">Un proces clar, de la prima vizită la grădina finalizată. Vă implicăm în fiecare decizie.</p>
+    </div>
+    <div class="p-grid">
+      <div class="ps reveal"><div class="ps-num">🌱</div><h3 class="ps-title">Vizită & Evaluare</h3><p class="ps-desc">Vizităm terenul, analizăm condițiile de sol, lumină și microclimat. Discutăm viziunea și bugetul.</p></div>
+      <div class="ps reveal"><div class="ps-num">✏️</div><h3 class="ps-title">Design & Plan</h3><p class="ps-desc">Elaborăm planul de amenajare cu randări 3D. Propunem specii de plante, materiale și soluții tehnice.</p></div>
+      <div class="ps reveal"><div class="ps-num">🛠️</div><h3 class="ps-title">Execuție</h3><p class="ps-desc">Echipă profesionistă, materiale de calitate și plante sănătoase din pepiniere locale. Termen respectat.</p></div>
+      <div class="ps reveal"><div class="ps-num">🌺</div><h3 class="ps-title">Predare & Garanție</h3><p class="ps-desc">Predăm grădina cu ghid de îngrijire. Garanție 12 luni pentru plantele instalate. Suport continuu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="recenzii">
+  <div class="tw">
+    <span class="sec-tag reveal">Clienți fericiți</span>
+    <h2 class="sec-h reveal">Ce spun vecinii</h2>
+    <div class="sep"></div>
+    <div class="t-grid">
+      <div class="tc reveal"><div class="tc-stars">★★★★★</div><p class="tc-q">"Grădina noastră a fost transformată complet. Echipa Verde Viu a înțeles perfect ce ne dorim și a creat un spațiu care depășește orice așteptare. Sezon de sezon primim complimente de la toată lumea!"</p><div class="tc-aut"><div class="tc-av">D</div><div><div class="tc-name">Dragoș & Ioana Marin</div><div class="tc-proj">Grădină rezidențială 800m²</div></div></div></div>
+      <div class="tc reveal"><div class="tc-stars">★★★★★</div><p class="tc-q">"Terasa noastră de bloc era un dezastru. Acum este un paradis verde. Alex și echipa lui au lucrat rapid, profesionist și foarte curat. Prețuri corecte. Recomand cu toată încrederea!"</p><div class="tc-aut"><div class="tc-av">M</div><div><div class="tc-name">Mihaela Crișan</div><div class="tc-proj">Terasă apartament, Sibiu</div></div></div></div>
+      <div class="tc reveal"><div class="tc-stars">★★★★★</div><p class="tc-q">"Am apelat la Verde Viu pentru sistemul de irigații și amenajarea grădinii de la hotelul nostru. Rezultatul este impresionant — oaspeții noștri adoră grădina. Parteneri de lungă durată."</p><div class="tc-aut"><div class="tc-av">A</div><div><div class="tc-name">Alexandru Rotariu</div><div class="tc-proj">Grădină hotel 2000m²</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="cw">
+    <div class="c-left reveal-l">
+      <span class="sec-tag">Ofertă gratuită</span>
+      <h2 class="sec-h">Spuneți-ne<br>despre grădina ta</h2>
+      <div class="sep"></div>
+      <p>Vizita de evaluare și oferta sunt complet gratuite. Venim la dumneavoastră, analizăm spațiul și în 3-5 zile lucrătoare primești o ofertă detaliată fără obligații.</p>
+      <div class="c-items">
+        <div class="ci"><span class="ci-icon">📍</span><div><div class="ci-label">Birou</div><div class="ci-val">Str. Agronomiei 5, Sibiu</div></div></div>
+        <div class="ci"><span class="ci-icon">📱</span><div><div class="ci-label">Telefon</div><div class="ci-val">+40 743 xxx xxx</div></div></div>
+        <div class="ci"><span class="ci-icon">✉️</span><div><div class="ci-label">Email</div><div class="ci-val">contact@verdeviu.ro</div></div></div>
+        <div class="ci"><span class="ci-icon">🗺️</span><div><div class="ci-label">Raza de acțiune</div><div class="ci-val">Sibiu + 50km împrejurimi</div></div></div>
+      </div>
+    </div>
+    <form class="c-form reveal-r" onsubmit="return false">
+      <div class="cf-r">
+        <div class="cf"><label>Prenume & Nume</label><input type="text" placeholder="Ion Ionescu"></div>
+        <div class="cf"><label>Telefon</label><input type="tel" placeholder="+40 7xx xxx xxx"></div>
+      </div>
+      <div class="cf"><label>Email</label><input type="email" placeholder="email@exemplu.ro"></div>
+      <div class="cf"><label>Tip proiect</label>
+        <select><option>Grădină rezidențială nouă</option><option>Redesign grădină existentă</option><option>Terasă / Balcon</option><option>Parc privat / Vilă</option><option>Grădină comercială</option><option>Irigații automate</option><option>Întreținere sezonieră</option></select>
+      </div>
+      <div class="cf-r">
+        <div class="cf"><label>Suprafață estimată</label><input type="text" placeholder="ex: 200 m²"></div>
+        <div class="cf"><label>Buget orientativ</label>
+          <select><option>Sub 2.000 EUR</option><option>2.000–5.000 EUR</option><option>5.000–15.000 EUR</option><option>Peste 15.000 EUR</option></select>
+        </div>
+      </div>
+      <div class="cf"><label>Descriere & dorințe</label><textarea placeholder="Descrieți spațiul dumneavoastră și ce vă doriți — stil preferat, plante favorite, elemente speciale (fântâni, alei, terase)..."></textarea></div>
+      <button class="btn-g" style="cursor:none;border:none;font-family:'Nunito',sans-serif;width:100%;padding:18px">Solicită oferta gratuită 🌿</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="fl">Verde <em>Viu</em></a>
+  <div class="fc">© 2025 Verde Viu Peisagistică. Sibiu, România.</div>
+  <div class="f-s"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Pinterest</a></div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const cur=document.getElementById('cursor'),dot=document.getElementById('cursor-dot');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;gsap.to(dot,{x:mx,y:my,duration:0.04})});
+function ac(){cx+=(mx-cx)*0.1;cy+=(my-cy)*0.1;gsap.set(cur,{x:cx,y:cy});requestAnimationFrame(ac)}ac();
+document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>gsap.to(cur,{scale:2,opacity:0.5,duration:0.3}));el.addEventListener('mouseleave',()=>gsap.to(cur,{scale:1,opacity:1,duration:0.3}))});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>80));
+gsap.timeline({defaults:{ease:'power3.out'}})
+  .from('.hero-eyebrow',{opacity:0,y:16,duration:0.8,delay:0.4})
+  .from('.hero-h1',{opacity:0,y:48,duration:1.1},'-=0.5')
+  .from('.hero-p',{opacity:0,y:28,duration:0.9},'-=0.7')
+  .from('.hero-btns',{opacity:0,y:16,duration:0.8},'-=0.6')
+  .from('.hero-nums',{opacity:0,y:16,duration:0.8},'-=0.5')
+  .from('.hero-right',{opacity:0,x:60,duration:1.4},'-=1.4');
+gsap.utils.toArray('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:0.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+gsap.utils.toArray('.reveal-l').forEach(el=>gsap.to(el,{opacity:1,x:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 83%'}}));
+gsap.utils.toArray('.reveal-r').forEach(el=>gsap.to(el,{opacity:1,x:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 83%'}}));
+</script>
+</body>
+</html>
